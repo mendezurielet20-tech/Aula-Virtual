@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dashboard de Cursos</title>
+	<!-- FontAwesome (se mantiene para iconos) -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Estilos globales primero, luego específicos de la página -->
+    <link rel="stylesheet" href="{% static 'web/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/cursos.css' %}">
+    <!-- Responsive utilities -->
+    <link rel="stylesheet" href="{% static 'web/css/responsive.css' %}">
+
+</head>
+<body>
+		<nav class="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'index' %}"><i class="fa-solid fa-graduation-cap"></i> Aula Virtual</a>
+			<!-- Agrupación de enlaces para controlar separación -->
+			<div class="nav-items">
+				<span class="nav-item"><a class="nav-link" href="{% url 'mis_cursos' %}">Mis cursos</a></span>
+				<span class="nav-item"><a class="nav-link" href="#">Todos los cursos</a></span>
+			</div>
+                <span class="navbar-text me-3" id="username-area">
+                    {% if usuario %}
+                    <a class="navbar-text me-3 text-white text-decoration-none" id="username-area" href="{% url 'perfil' %}">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="username">{{ usuario }}</span>
+                    </a>
+                    <button class="btn btn-outline-light" id="logout-btn"
+                            onclick="window.location.href='{% url 'logout' %}'">
+                        <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                    </button>
+                    {% else %}
+                    <span class="navbar-text me-3" id="username-area">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="username">Invitado</span>
+                    </span>
+                    {% endif %}
+                </span>
+        </div>
+        
+    </nav>
+    <main class="container py-4">
+        <!-- Mostrar mensajes -->
+        {% if messages %}
+            <div class="alert alert-info">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+        {% endif %}
+        <h2 class="mb-4 text-center">Catálogo de Cursos</h2>
+        <div class="row mb-3">
+            <div class="col-md-6 mb-2">
+                <input type="text" class="form-control" id="search-input" placeholder="Buscar cursos por nombre...">
+            </div>
+            <div class="col-md-4 mb-2">
+                <select class="form-select" id="category-filter">
+                    <option value="">Todas las categorías</option>
+                    <!-- Las categorías se llenan dinámicamente por JS -->
+                </select>
+            </div>
+        </div>
+        <div id="feedback-message" class="alert d-none" role="alert"></div>
+        <div id="courses-grid" class="row g-4">
+            {% if cursos %}
+                {% for curso in cursos %}
+                <div class="col-12 col-sm-6 col-md-4">
+                    <div class="card course-card h-100 d-flex flex-column" data-categoria="{{ curso.categoria }}">
+                        <div class="card-body d-flex flex-column">
+                            <div class="course-icon text-center mb-2">
+                                <i class="{{ curso.icono }}"></i>
+                            </div>
+                            <div class="course-title mb-1">{{ curso.titulo }}</div>
+                            <div class="course-desc mb-2">{{ curso.descripcion }}</div>
+                            <div class="course-duration mb-2"><i class="fa-regular fa-clock"></i> {{ curso.duracion }}</div>
+                            <button class="btn btn-primary course-btn mt-auto" data-id="{{ curso.id }}">Inscribirme</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center text-muted">No hay cursos disponibles.</div>
+            {% endif %}
+        </div>
+        <nav aria-label="Paginación de cursos">
+            <ul class="pagination justify-content-center mt-4" id="pagination">
+                <!-- Paginación generada dinámicamente por JS -->
+            </ul>
+        </nav>
+    </main>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <p class="copyright">&copy; 2024 Aula Virtual. Todos los derechos reservados.</p>
+            <div class="footer-social">
+                <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-contact">
+                <p>Contacto: <a href="mailto:info@aulavirtual.com">info@aulavirtual.com</a> | <a href="tel:+5491123456789">+54 9 11 2345-6789</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global JS -->
+    <script src="{% static 'web/js/site.js' %}"></script>
+    <!-- Custom JS específico de cursos -->
+    <script src="{% static 'web/js/main.js' %}"></script>
+</body>
+</html>

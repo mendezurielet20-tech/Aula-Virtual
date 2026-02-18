@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Cursos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'web/css/cursos.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/styles.css' %}">
+    <!-- Responsive utilities -->
+    <link rel="stylesheet" href="{% static 'web/css/responsive.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'index' %}"><i class="fa-solid fa-graduation-cap"></i> Aula Virtual</a>
+            <div class="nav-items">
+                <span class="nav-item"><a class="nav-link active" href="{% url 'mis_cursos' %}">Mis cursos</a></span>
+                <span class="nav-item"><a class="nav-link" href="{% url 'cursos' %}">Todos los cursos</a></span>
+            </div>
+            <!-- Reemplazar include por el código directo de la navegación de usuario -->
+            <span class="navbar-text me-3" id="username-area">
+                {% if usuario %}
+                <a class="navbar-text me-3 text-white text-decoration-none" id="username-area" href="{% url 'perfil' %}">
+                    <i class="fa-solid fa-user"></i>
+                    <span id="username">{{ usuario }}</span>
+                </a>
+                <button class="btn btn-outline-light" id="logout-btn"
+                        onclick="window.location.href='{% url 'logout' %}'">
+                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                </button>
+                {% else %}
+                <span class="navbar-text me-3" id="username-area">
+                    <i class="fa-solid fa-user"></i>
+                    <span id="username">Invitado</span>
+                </span>
+                {% endif %}
+            </span>
+        </div>
+    </nav>
+
+    <<main class="container py-4">
+        <h2 class="mb-4 text-center">Mis Cursos Inscritos</h2>
+        <div id="courses-grid" class="row g-4">
+            <!-- Se llenará dinámicamente con JavaScript -->
+        </div>
+    </main>
+
+        <footer id="footer">
+        <div class="footer-content">
+            <p class="copyright">&copy; 2024 Aula Virtual. Todos los derechos reservados.</p>
+            <div class="footer-social">
+                <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-contact">
+                <p>Contacto: <a href="mailto:info@aulavirtual.com">info@aulavirtual.com</a> | <a href="tel:+5491123456789">+54 9 11 2345-6789</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'web/js/site.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const grid = document.getElementById('courses-grid');
+
+            // Cargar cursos inscritos desde la API
+            fetch('/api/mis-inscripciones/')
+                .then(res => {
+                    if (!res.ok) throw new Error('Error al cargar las inscripciones');
+                    return res.json();
+                })
+                .then(cursosInscritos => {
+                    grid.innerHTML = '';
+                    if (!cursosInscritos || cursosInscritos.length === 0) {
+                        grid.innerHTML = '<div class="col-12 text-center text-muted">No estás inscrito en ningún curso todavía.</div>';
+                        return;
+                    }
+
+                    // Renderizar cada curso inscrito creando elementos DOM (más seguro que innerHTML)
+                    cursosInscritos.forEach(curso => {
+                        const col = document.createElement('div');
+                        col.className = "col-12 col-sm-6 col-md-4";
+
+                        const card = document.createElement('div');
+                        card.className = "card course-card h-100 d-flex flex-column";
+
+                        const cardBody = document.createElement('div');
+                        cardBody.className = "card-body d-flex flex-column";
+
+                        const iconWrap = document.createElement('div');
+                        iconWrap.className = "course-icon text-center mb-2";
+                        const icon = document.createElement('i');
+                        icon.className = curso.icono || 'fa-solid fa-book';
+                        iconWrap.appendChild(icon);
+
+                        const title = document.createElement('div');
+                        title.className = "course-title mb-1";
+                        title.textContent = curso.titulo || 'Sin título';
+
+                        const desc = document.createElement('div');
+                        desc.className = "course-desc mb-2";
+                        desc.textContent = curso.descripcion || '';
+
+                        const duration = document.createElement('div');
+                        duration.className = "course-duration mb-2";
+                        const clock = document.createElement('i');
+                        clock.className = 'fa-regular fa-clock me-1';
+                        duration.appendChild(clock);
+                        duration.appendChild(document.createTextNode(curso.duracion || ' 6 semanas'));
+
+                        const btn = document.createElement('button');
+                        btn.className = "btn btn-success course-btn mt-auto";
+                        btn.type = 'button';
+                        btn.textContent = 'Ir al curso';
+                        btn.addEventListener('click', () => {
+                            if (curso.id === undefined || curso.id === null) {
+                                alert('ID de curso no disponible');
+                                return;
+                            }
+                            window.location.href = `/static/web/demo/curso-${curso.id}.html`;
+                        });
+
+                        cardBody.appendChild(iconWrap);
+                        cardBody.appendChild(title);
+                        cardBody.appendChild(desc);
+                        cardBody.appendChild(duration);
+                        cardBody.appendChild(btn);
+                        card.appendChild(cardBody);
+                        col.appendChild(card);
+                        grid.appendChild(col);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    grid.innerHTML = '<div class="col-12 text-center text-danger">Error al cargar los cursos inscritos.</div>';
+                });
+        });
+    </script>
+</body>
+</html>

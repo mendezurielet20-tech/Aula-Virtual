@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil | Aula Virtual</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'web/css/styles.css' %}">
+    <!-- Responsive utilities -->
+    <link rel="stylesheet" href="{% static 'web/css/responsive.css' %}">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'index' %}"><i class="fa-solid fa-graduation-cap"></i> Aula Virtual</a>
+        <div class="collapse navbar-collapse justify-content-end">
+            <span class="navbar-text me-3">
+                <i class="fa-solid fa-user"></i> {{ usuario }}
+            </span>
+            <button class="btn btn-outline-light" onclick="window.location.href='{% url 'logout' %}'">Cerrar sesión</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-5" style="max-width:700px;">
+    <h2 class="mb-4">Mi perfil</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if user_form and profile_form %}
+    <form method="post" class="card p-4" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="row g-3 align-items-center mb-3">
+            <div class="col-auto">
+                {% if user_profile and user_profile.avatar %}
+                    <img src="{{ user_profile.avatar.url }}" alt="avatar" style="width:96px;height:96px;border-radius:8px;object-fit:cover;">
+                {% else %}
+                    <div style="width:96px;height:96px;border-radius:8px;background:#eee;display:flex;align-items:center;justify-content:center;color:#888;">
+                        SIN FOTO
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col">
+                <label class="form-label">Subir foto</label>
+                {{ profile_form.avatar }}
+                {% if profile_form.avatar.errors %}
+                    <div class="text-danger small">{{ profile_form.avatar.errors.as_text }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            {{ user_form.username }}
+            {% if user_form.username.errors %}
+                <div class="text-danger small">{{ user_form.username.errors.as_text }}</div>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            {{ user_form.email }}
+            {% if user_form.email.errors %}
+                <div class="text-danger small">{{ user_form.email.errors.as_text }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Biografía</label>
+            {{ profile_form.bio }}
+            {% if profile_form.bio.errors %}
+                <div class="text-danger small">{{ profile_form.bio.errors.as_text }}</div>
+            {% endif %}
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a class="btn btn-secondary" href="{% url 'index' %}">Volver</a>
+            <a class="btn btn-outline-warning ms-auto" href="/accounts/password_change/">Cambiar contraseña</a>
+        </div>
+    </form>
+
+    {% else %}
+    <div class="card p-4">
+        <h5>Perfil no disponible</h5>
+        <p>La base de datos no está completamente preparada: falta la tabla de perfiles (web_profile).</p>
+        <p>Para solucionarlo ejecutá en tu terminal (desde la carpeta del proyecto):</p>
+        <pre>python manage.py makemigrations
+python manage.py migrate</pre>
+        <p>Luego reiniciá el servidor de desarrollo.</p>
+    </div>
+    {% endif %}
+
+</main>
+
+<footer class="simple-footer">
+    <div class="footer-content">
+        <p>&copy; 2024 Aula Virtual. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>

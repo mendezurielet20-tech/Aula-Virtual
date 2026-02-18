@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AulaVirtual</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'web/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/styles.css' %}">
+    <!-- Responsive utilities -->
+    <link rel="stylesheet" href="{% static 'web/css/responsive.css' %}">
+    <script src="https://app.embed.im/spark.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'index' %}"><i class="fa-solid fa-graduation-cap"></i> Aula Virtual</a>    
+
+            <button id="topbar-toggle" class="topbar-toggle" aria-expanded="false" aria-label="Mostrar menú">
+                <span class="hamburger"></span>
+            </button>
+
+            <nav id="topbar-menu" class="topbar-menu" aria-hidden="true">
+                {% if usuario %}
+                    <a class="user-link" href="{% url 'perfil' %}">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="username">{{ usuario }}</span>
+                    </a>
+                    <button class="btn-link" id="logout-btn" onclick="window.location.href='{% url 'logout' %}'">
+                        <i class="fa-solid fa-right-to-bracket"></i> Cerrar sesión
+                    </button>
+                {% else %}
+                    <span class="user-link">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="username">Invitado</span>
+                    </span>
+                {% endif %}
+
+                {% if not usuario %}
+                    <button class="btn-link" id="login-btn" data-login-url="{% url 'login' %}">
+                        <i class="fa-solid fa-right-to-bracket"></i> Iniciar sesión
+                    </button>
+                {% endif %}
+
+                <button class="btn-link" id="admin-btn" data-admin-url="{% url 'admin:index' %}">Admin</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mostrar mensajes -->
+    {% if messages %}
+        <div class="alert alert-success">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <header id="header" class="alt">
+            <span class="logo"><img src="{% static 'web/images/logo.svg' %}" alt="" /></span>
+            <h1><span id="element"></span>
+
+    <!-- Load library from the CDN -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <!-- Setup and start animation! -->
+    <script>
+    var typed = new Typed('#element', {
+        strings: ['Eficiencia', 'Innovación', 'Calidad', 'Compromiso', 'Excelencia'],
+        typeSpeed: 75,
+        loop: true
+    });
+    </script></h1>
+            <p class=tumadre>Bienvenido a Aula Virtual, el espacio en donde el aprendizaje no tiene límites.</p>
+        </header>
+        <nav id="nav" class="alt">
+            <ul>
+                <li><a href="{% url 'index' %}" class="active">Introducción</a></li>
+                <!-- Si el usuario no está en sesión, redirige al login -->
+                <li>
+                    <a href="{% if usuario %}{% url 'cursos' %}{% else %}{% url 'login' %}{% endif %}">Comenzar</a>
+                </li>
+            </ul>
+        </nav>
+
+    <div id="wrapper">
+        
+        <hr class="divider">
+        <div id="main">
+            <section id="intro" class="main">
+                <div class="spotlight">
+                    <div class="content">
+                        <header class="major">
+                            <h2 class="tumama">Nuestros cursos</h2>
+                        </header>
+                        <p class="tumama">Aula Virtual es una herramienta de estudio completamente gratuita cuya finalidad es promover el estudio, la creatividad y el uso de metodologías prácticas. Nuestra plataforma se especializa en múltiples áreas. Dentro de cada una tendrás una amplia variedad de cursos para realizar según tus intereses.</p>
+                        <div class="courses-grid">
+                            <!-- Aquí se eliminan los cursos hardcodeados -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <hr class="divider">
+            <section id="first" class="main special">
+                <header class="major">
+                    <h2>Reseñas</h2>
+                </header>
+                <ul class="features">
+                    <li>
+                        <span class="icon solid major style1 fa-code"></span>
+                        <h3>Excelente plataforma</h3>
+                        <p>“Aula Virtual me permitió aprender a mi ritmo y acceder a cursos de calidad en distintas áreas. Recomiendo la plataforma por su facilidad de uso y variedad de contenidos.”</p>
+                    </li>
+                    <li>
+                        <span class="icon major style3 fa-copy"></span>
+                        <h3>Gran variedad de cursos</h3>
+                        <p>“Encontré cursos de programación, historia y matemáticas que me ayudaron a mejorar mis conocimientos. El sistema de seguimiento y las actividades prácticas son muy útiles.”</p>
+                    </li>
+                    <li>
+                        <span class="icon major style5 fa-gem"></span>
+                        <h3>Soporte y comunidad</h3>
+                        <p>“El equipo de soporte responde rápido y la comunidad de estudiantes es muy activa. Siempre hay alguien dispuesto a ayudar y compartir experiencias.”</p>
+                    </li>
+                </ul>
+                <footer class="major">
+                </footer>
+            </section>
+            <hr class="divider">
+            <section id="second" class="main special">
+                <header class="major">
+                    <h2>Estadísticas</h2>
+                <h3>En proceso</h3>
+                    </header>
+                
+            </section>
+            <hr class="divider">
+            <section id="cta" class="main special">
+                <header class="major">
+                    <h2>Empezá ya</h2>
+                    <p>Descubre quienes somos y lo que tenemos para ofrecer.</p>
+                </header>
+                <footer class="major">
+                    <ul class="actions special">
+                        <!-- Si el usuario está logueado, el botón "Unirte" puede llevar a una página de cursos -->
+                        <li><a href="{% url 'login' %}" class="button primary">Unirte</a></li>
+                        <li><a href="{% url 'nosotros' %}" class="button">Aprender más</a></li>
+                    </ul>
+                </footer>
+            </section>
+        </div>
+        <hr class="divider">
+    </div>
+    <footer id="footer">
+        <div class="footer-content">
+            <p class="copyright">&copy; 2024 Aula Virtual. Todos los derechos reservados.</p>
+            <div class="footer-social">
+                <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-contact">
+                <p>Contacto: <a href="mailto:info@aulavirtual.com">info@aulavirtual.com</a> | <a href="tel:+5491123456789">+54 9 11 2345-6789</a></p>
+            </div>
+        </div>
+    </footer>
+    <!-- Aviso de cookies -->
+    <div id="cookie-banner" class="alert alert-info text-center fixed-bottom m-0" style="display:none; z-index:9999;">
+        Este sitio utiliza cookies para mejorar la experiencia. <button class="btn btn-sm btn-primary ms-2" id="accept-cookies">Aceptar</button>
+    </div>
+    <!-- Incluir site.js en lugar del script inline -->
+    <script src="{% static 'web/js/site.js' %}"></script>
+    <script src="https://app.embed.im/accessibility.js" defer></script>
+</body>
+</html>

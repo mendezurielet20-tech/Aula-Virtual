@@ -1,0 +1,492 @@
+/* ========== RESPONSIVE UTILITIES PARA TODAS LAS PÁGINAS ========== */
+
+/* Clases de utilidad generales */
+.container-responsive {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+}
+
+.grid-responsive {
+    display: grid;
+    grid-auto-flow: dense;
+    gap: 24px;
+}
+
+.flex-responsive {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* ========== BREAKPOINTS Y MEDIA QUERIES ========== */
+
+/* Tablet landscape (900px - 1199px) */
+@media (max-width: 1199px) {
+    .container-responsive {
+        padding: 0 20px;
+    }
+
+    .grid-responsive {
+        gap: 20px;
+    }
+
+    .flex-responsive {
+        gap: 12px;
+    }
+}
+
+/* Tablet portrait (768px - 899px) */
+@media (max-width: 899px) {
+    .container-responsive {
+        padding: 0 16px;
+    }
+
+    .grid-responsive {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .flex-responsive {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* Ocultar elementos opcionales en tablet */
+    .hide-tablet {
+        display: none;
+    }
+
+    /* Ajustar visibilidad de elementos */
+    .show-tablet {
+        display: block;
+    }
+}
+
+/* Small tablet (600px - 767px) */
+@media (max-width: 767px) {
+    .container-responsive {
+        padding: 0 12px;
+        max-width: 100%;
+    }
+
+    .grid-responsive {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .flex-responsive {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* Ocultar en mobile */
+    .hide-mobile {
+        display: none;
+    }
+
+    .show-mobile {
+        display: block;
+    }
+
+    /* Ajustar margenes y padding */
+    .m-responsive {
+        margin: 8px;
+    }
+
+    .p-responsive {
+        padding: 8px;
+    }
+
+    /* Texto responsive */
+    .text-responsive {
+        font-size: 14px;
+    }
+
+    .title-responsive {
+        font-size: 18px;
+    }
+
+    .subtitle-responsive {
+        font-size: 12px;
+    }
+}
+
+/* Mobile (480px - 599px) */
+@media (max-width: 599px) {
+    .container-responsive {
+        padding: 0 10px;
+    }
+
+    .grid-responsive {
+        gap: 8px;
+    }
+
+    .flex-responsive {
+        gap: 6px;
+    }
+
+    .m-responsive {
+        margin: 4px;
+    }
+
+    .p-responsive {
+        padding: 6px;
+    }
+
+    .text-responsive {
+        font-size: 12px;
+    }
+
+    .title-responsive {
+        font-size: 16px;
+    }
+
+    .subtitle-responsive {
+        font-size: 11px;
+    }
+
+    /* Full width buttons y inputs en mobile */
+    .btn-responsive,
+    .input-responsive {
+        width: 100%;
+    }
+}
+
+/* Small phone (360px - 479px) */
+@media (max-width: 479px) {
+    .container-responsive {
+        padding: 0 8px;
+    }
+
+    .m-responsive {
+        margin: 2px;
+    }
+
+    .p-responsive {
+        padding: 4px;
+    }
+
+    .text-responsive {
+        font-size: 11px;
+    }
+
+    .title-responsive {
+        font-size: 14px;
+    }
+
+    .subtitle-responsive {
+        font-size: 10px;
+    }
+
+    /* Reducir gaps aún más */
+    .grid-responsive {
+        gap: 6px;
+    }
+
+    .flex-responsive {
+        gap: 4px;
+    }
+}
+
+/* ========== ESTILOS ESPECÍFICOS RESPONSIVE ========== */
+
+/* Tablas responsive */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767px) {
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px 4px;
+    }
+}
+
+/* Navegación responsive */
+@media (max-width: 767px) {
+    nav.navbar ul {
+        flex-direction: column;
+    }
+
+    nav.navbar li {
+        width: 100%;
+    }
+
+    nav.navbar a {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Imágenes responsive */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+picture {
+    width: 100%;
+}
+
+/* Videos responsive */
+iframe,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+}
+
+.video-container iframe,
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Botones responsive */
+.btn-group-responsive {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 599px) {
+    .btn-group-responsive {
+        flex-direction: column;
+    }
+
+    .btn-group-responsive .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Cards responsive */
+.card-responsive {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card-responsive:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 767px) {
+    .card-responsive {
+        border-radius: 6px;
+    }
+
+    .card-responsive:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* Modales responsive */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 599px) {
+    .modal-content {
+        width: 95%;
+        padding: 16px;
+        border-radius: 6px;
+    }
+}
+
+/* Forms responsive */
+.form-responsive {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media (max-width: 767px) {
+    .form-responsive {
+        gap: 12px;
+    }
+
+    .form-responsive input,
+    .form-responsive select,
+    .form-responsive textarea {
+        font-size: 16px; /* Prevenir zoom en iOS */
+    }
+}
+
+/* Listas responsive */
+.list-responsive {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-responsive li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.list-responsive li:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 599px) {
+    .list-responsive li {
+        padding: 8px 0;
+        font-size: 12px;
+    }
+}
+
+/* Espaciadores responsive */
+.spacer-lg {
+    height: 48px;
+}
+
+.spacer-md {
+    height: 32px;
+}
+
+.spacer-sm {
+    height: 16px;
+}
+
+@media (max-width: 767px) {
+    .spacer-lg {
+        height: 32px;
+    }
+
+    .spacer-md {
+        height: 24px;
+    }
+
+    .spacer-sm {
+        height: 12px;
+    }
+}
+
+@media (max-width: 599px) {
+    .spacer-lg {
+        height: 24px;
+    }
+
+    .spacer-md {
+        height: 16px;
+    }
+
+    .spacer-sm {
+        height: 8px;
+    }
+}
+
+/* ========== ACCESIBILIDAD RESPONSIVE ========== */
+
+/* Modo de reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Modo oscuro (opcional) */
+@media (prefers-color-scheme: dark) {
+    /* Agregar estilos para dark mode si es necesario */
+    body {
+        /* background-color: #1a1a1a;
+        color: #ffffff; */
+    }
+}
+
+/* Alto contraste */
+@media (prefers-contrast: more) {
+    body {
+        /* Aumentar contraste si es necesario */
+    }
+}
+
+/* ========== ORIENTACIÓN ========== */
+
+/* Landscape */
+@media (orientation: landscape) and (max-height: 500px) {
+    header,
+    nav {
+        min-height: auto;
+    }
+
+    .spacer-lg,
+    .spacer-md {
+        height: 12px;
+    }
+}
+
+/* Portrait */
+@media (orientation: portrait) {
+    /* Ajustes específicos para portrait si es necesario */
+}
+
+/* ========== IMPRESIÓN ========== */
+
+@media print {
+    nav,
+    .navbar,
+    footer,
+    .footer,
+    .no-print,
+    .hide-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+
+    .container-responsive,
+    .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+}

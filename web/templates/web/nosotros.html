@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<title>Nosotros</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="{% static 'web/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/index.css' %}">
+    <!-- Responsive utilities -->
+    <link rel="stylesheet" href="{% static 'web/css/responsive.css' %}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+	<header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'index' %}"><i class="fa-solid fa-graduation-cap"></i> Aula Virtual</a>    
+        </div>
+    </header>
+
+		<header id="header" class="alt">
+			<h1>Sobre Nosotros</h1>
+			<p>Conoce al equipo detrás de Aula Virtual</p>
+			<div class="d-flex justify-content-center align-items-start gap-5 mt-4">
+				<div class="text-center">
+					<a href="https://www.linkedin.com/" target="_blank" class="text-white fs-4 social-icon-hover" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+					<div class="mt-2 small text-white-50">LinkedIn</div>
+				</div>
+				<div class="text-center">
+					<a href="https://github.com/" target="_blank" class="text-white fs-4 social-icon-hover" title="GitHub"><i class="fab fa-github"></i></a>
+					<div class="mt-2 small text-white-50">GitHub</div>
+				</div>
+				<div class="text-center">
+                    <a href="mailto:" class="text-white fs-4 social-icon-hover" title="Correo"><i class="fa-solid fa-envelope"></i></a>
+                    <div class="mt-2 small text-white-50">Correo</div>
+				</div>
+			</div>
+		</header>
+
+		<main id="main" class="d-flex justify-content-center align-items-center flex-grow-1" style="min-height: 60vh;">
+		<section class="main" style="max-width: 600px; width: 100%; margin: 0 auto;">
+			<h2 class="mb-3 text-center"><i class="fa-solid fa-users"></i> Nuestro Equipo</h2>
+			<p class="text-center fw-semibold mb-3" style="color: #243447;">
+				¡Hola! Somos <strong>Lucca Baña</strong>, <strong>Tomas Maller</strong>, <strong>Uriel Mendez</strong> y <strong>Victoria Luengo</strong>.<br>
+				Estudiantes de <strong>6º 2º</strong> de la <strong>E.T. 20 Carolina Muzzilli</strong>.<br>
+				Este sitio es nuestro proyecto integrador de último año, creado con mucho esfuerzo y dedicación para aplicar y compartir todo lo aprendido en nuestra formación técnica.<br>
+				Buscamos que tanto alumnos commo profesores puedan acceder a los recursos para poder desempeñarse mejor en sus respectivos papeles<br>
+				independientemente de su formación.<br>
+				¡Gracias por visitarnos!
+			</p>
+		</section>
+	</main>
+
+	<footer class="simple-footer">
+      <div class="footer-content">
+        <p>&copy; 2024 Aula Virtual. Todos los derechos reservados.</p>
+        <div class="footer-social">
+          <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-contact">
+          <p>Contacto: <a href="mailto:info@aulavirtual.com">info@aulavirtual.com</a> | <a href="tel:+5491123456789">+54 9 11 2345-6789</a></p>
+        </div>
+      </div>
+    </footer>
+
+	<script src="https://app.embed.im/accessibility.js" defer></script>
+</body>
+</html>
